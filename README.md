@@ -6,6 +6,8 @@ A DIY Geiger counter PCB which can detect ionizing radiation and log readings ov
 
 ![Web dashboard](images/WebDashboard.png)
 
+![Graph of background radiation and uranium glass](images/graph.png)
+
 ![Render](images/render.png)
 
 ![Schematic](images/schematic.png)
