@@ -2,6 +2,10 @@
 
 A DIY Geiger counter PCB which can detect ionizing radiation and log readings over Wi-Fi. Built with a Raspberry Pi Pico 2 W, and a HV multiplier circuit that steps up 3.7V to 400V for the GM tube. Made THT to be easily buildable.
 
+![Finished build](images/FinishedBuild.jpg)
+
+![Web dashboard](images/WebDashboard.png)
+
 ![Render](images/render.png)
 
 ![Schematic](images/schematic.png)
@@ -39,6 +43,14 @@ This is my first project in KiCad, so I had to figure it out for the most part. 
 
 ### v2 (THT)
 After my project got approved, I realized it was practically unbuildable, as the ESP32 had pads underneath and everything was tiny SMD, which for a beginner solderer like me was straight up impossible. As I had no hot air or hot plate (I only have a Pinecil), I redesigned it to be THT from my local retailer, which even saved some costs.
+
+### Building it
+This was essentially my first time doing proper soldering work so I kept checking with a multimeter. I first made the LV side and tested it and then worked on the HV side (first changing PWM by hand without a tube to test and then soldering the tube). Some issues I ran into:
+- At 20 kilohertz, the HV supply could only reach about 375 volts so I had to drop it to 10 kHz.
+- The PID was too aggressive so I changed the parameters to be much steadier and slower.
+- The web server only checked for clients every 5 sec so I made it check every 50 ms.
+- The plug on my salvaged GC-01 battery doesn't fit the JST PH header so it has to run only on USB from the Pico.
+- I likely burned the switch when attempting to solder it, so the board is stuck always on.
 
 ## Tech stack
 - KiCad for the PCB design

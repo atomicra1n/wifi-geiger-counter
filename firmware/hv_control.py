@@ -6,15 +6,15 @@ duty = 0
 running = False
 
 # pid
-kp = 0.5
-ki = 0.1
-kd = 0.05
+kp = 0.01
+ki = 0
+kd = 0
 integral = 0
 last_err = 0
 
 def setup(pwm_pin, fb_pin):
     global pwm, adc
-    pwm = PWM(Pin(pwm_pin), freq=20000, duty_u16=0)
+    pwm = PWM(Pin(pwm_pin), freq=10000, duty_u16=0)
     adc = ADC(Pin(fb_pin))
 
 def read_mv():

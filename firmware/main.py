@@ -36,13 +36,13 @@ if wifi_manager.connect(config.WIFI_SSID, config.WIFI_PASS):
 else:
     print("no wifi, running offline")
 
+last = time.time()
 while True:
     wifi_manager.check()
-    
-    # debug
-    cpm = geiger.get_cpm()
-    usvh = geiger.get_usvh()
-    hv = hv_control.get_voltage()
-    print("cpm:", round(cpm), ", usvh:", round(usvh, 4), ", hv:", round(hv), "V")
-    
-    time.sleep(5)
+    if time.time() - last >= 5:
+        last = time.time()
+        cpm = geiger.get_cpm()
+        usvh = geiger.get_usvh()
+        hv = hv_control.get_voltage()
+        print("cpm:", round(cpm), ", usvh:", round(usvh, 4), ", hv:", round(hv), "V")
+    time.sleep_ms(50)

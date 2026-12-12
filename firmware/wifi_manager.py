@@ -30,7 +30,7 @@ def start(geiger, hv, port=80):
     srv = socket.socket()
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind(('0.0.0.0', port))
-    srv.listen(1)
+    srv.listen(5)
     srv.setblocking(False)
 
 def check():
@@ -38,8 +38,11 @@ def check():
         return
     try:
         cl, addr = srv.accept()
+    except OSError:
+        return
+    try:
+        cl.settimeout(2)
         req = cl.recv(1024).decode()
-        
         if '/api/data' in req:
             data = {
                 'cpm': geiger_mod.get_cpm(),
@@ -53,9 +56,10 @@ def check():
         else:
             cl.send('HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n')
             cl.send(PAGE)
+    except Exception as e:
+        print("web error:", e)
+    finally:
         cl.close()
-    except:
-        pass
 # got ai help writing the page
 PAGE = """<!DOCTYPE html>
 <html><head><title>Geiger Counter</title>
